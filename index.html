@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBTI별 닮은 심해 생물</title>
+<meta name="description" content="질문 12개에 답하거나 내 MBTI를 고르면 나와 닮은 심해 생물이 나와요. 사진은 전부 진짜예요.">
+<link rel="canonical" href="https://audqkfdl1.github.io/deep-sea-mbti/">
+<link rel="icon" href="images/toad.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="MBTI별 닮은 심해 생물"><meta property="og:description" content="질문 12개에 답하거나 내 MBTI를 고르면 나와 닮은 심해 생물이 나와요. 사진은 전부 진짜예요."><meta property="og:url" content="https://audqkfdl1.github.io/deep-sea-mbti/"><meta property="og:image" content="https://audqkfdl1.github.io/deep-sea-mbti/images/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b1a5e}
+#dq{--c:#1734c9;--y:#ffe600;--r:#ff3b30;position:relative;min-height:100vh;min-height:100svh;color:#fff;font:500 16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;background:#0b1a5e}
+#dq .in{max-width:480px;margin:auto;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;background:var(--c)}
+#dq .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 40%,#ffffff17 0 7deg,#0000 7deg 14deg)}
+#dq h1,#dq h2,#dq h3,#dq .bh{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.12;margin:0}
+#dq p{margin:0}
+#dq button,#dq a.btn{font:inherit;color:#111;background:#fff;border:3px solid #111;border-radius:14px;min-height:56px;padding:10px 14px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:900;width:100%}
+#dq button:active{transform:translateY(2px)}
+#dq :focus-visible{outline:4px solid var(--y);outline-offset:2px}
+#dq [tabindex="-1"]:focus{outline:0}
+#dq .st{position:absolute;display:block}
+#dq .bub{position:absolute;background:#fff;color:#111;border:3px solid #111;border-radius:50%;padding:12px 17px;font:700 22px/1.05 Gaegu,"Noto Sans KR",sans-serif;text-align:center;white-space:pre-line}
+#dq .tag{position:absolute;font:900 15px/1 "Noto Sans KR",sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000}
+/* 첫 화면 */
+#dq .cover{position:relative;height:100vh;height:100svh;min-height:600px;max-height:900px}
+#dq .cover h1{position:absolute;top:5.5%;left:0;right:0;text-align:center;font-size:clamp(56px,17.5vw,82px);transform:rotate(-3deg);color:var(--y);-webkit-text-stroke:14px #111;paint-order:stroke fill;z-index:3}
+#dq .cover .sub{position:absolute;top:calc(5.5% + clamp(132px,41vw,192px));left:50%;transform:translateX(-50%) rotate(-3deg);background:#111;color:#fff;border-radius:99px;padding:6px 18px;font-size:19px;white-space:nowrap;z-index:3}
+#dq .cover .bot{position:absolute;left:16px;right:16px;bottom:18px;z-index:4;text-align:center}
+#dq .cover .bot button{font-size:29px;min-height:76px;background:var(--y)}
+#dq .cover .bot #dq-pick{background:#fff;min-height:50px;font-size:16px;margin-top:9px}
+#dq .pk{position:relative;padding:16px 16px 30px;min-height:100vh;min-height:100svh}
+#dq .pk h2{font-size:34px;text-align:center;margin:26px 0 20px}
+#dq .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:18px}
+#dq .g4 button{font:400 clamp(20px,6vw,26px) 'Black Han Sans',sans-serif;color:#fff;min-height:82px;padding:2px}
+#dq .mini strong{font:400 22px 'Black Han Sans',sans-serif}
+#dq .cover .bot p{font-size:14px;margin-top:9px}
+#dq .wig{animation:w 2.4s ease-in-out infinite}
+@keyframes w{50%{rotate:3deg;translate:0 -6px}}
+/* 질문 */
+#dq .q{position:relative;min-height:100vh;min-height:100svh;padding:16px 16px 22px;display:flex;flex-direction:column}
+#dq .bar{display:flex;align-items:center;gap:12px}
+#dq .bar button{width:auto;min-height:44px;padding:4px 13px;font-size:14px;background:#ffffff26;color:#fff;border-color:#0000}
+#dq .tr{flex:1;height:16px;border:3px solid #111;border-radius:99px;background:#fff;position:relative;margin-right:22px}
+#dq .tr i{display:block;height:100%;background:var(--y);border-radius:99px}
+#dq .tr img{position:absolute;top:50%;height:44px;width:auto;translate:-50% -50%}
+#dq .q .stage{position:relative;flex:1;min-height:210px;max-height:420px;margin:10px -16px 0}
+#dq .q .no{color:var(--y);font-size:23px;text-align:center}
+#dq .q h2{font-size:clamp(29px,8.6vw,39px);text-align:center;margin:4px 0 22px;text-wrap:balance}
+#dq .q .a{display:grid;gap:11px;margin-top:auto}
+#dq .q .a button{font-size:20px;min-height:74px}
+@media(hover:hover){#dq .q .a button:hover{background:var(--y)}}
+/* 결과 */
+#dq .res{position:relative;padding-bottom:104px}
+#dq .res .shot{display:block;width:100%;height:auto;background:var(--c);aspect-ratio:1080/1900}
+#dq .res .shot.ok{aspect-ratio:auto}
+#dq .res .hint{text-align:center;font-weight:900;padding:14px 16px 18px;background:#111}
+#dq .sec{position:relative;padding:22px 16px 6px}
+#dq .sec h3{font-size:26px;text-align:center;margin-bottom:14px}
+#dq .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#dq .mini{padding:0!important;display:block!important;overflow:hidden;border-radius:16px!important}
+#dq .mini>b{display:block;background:#111;color:#fff;font-size:16px;padding:6px}
+#dq .mini>span{display:block;position:relative;height:128px;background:var(--c)}
+#dq .mini>em{display:block;font-style:normal;font-size:16px;line-height:1.3;padding:9px 6px 11px}
+#dq .fact{background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:16px}
+#dq .fact a.btn{margin-top:14px;background:var(--y)}
+#dq .foot{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:0;width:100%;max-width:480px;background:#fff;border-top:3px solid #111;padding:10px 12px;display:grid;grid-template-columns:1fr auto auto;gap:9px}
+#dq .foot #dq-share{background:var(--y);font-size:19px}
+#dq .foot button{padding:8px 14px;font-size:15px}
+#dq .toast{position:fixed;z-index:10;left:50%;translate:-50% 0;bottom:92px;width:max-content;max-width:88vw;background:#111;color:#fff;border-radius:12px;padding:11px 16px;font-weight:700}
+#dq details{padding:18px 16px;font-size:13px;overflow-wrap:anywhere}#dq details a{color:inherit}#dq summary{cursor:pointer;min-height:32px}
+@media(prefers-reduced-motion:reduce){#dq .wig{animation:none}}
+</style></head><body>
+<div id="dq"><main class="in" id="dq-in"></main></div>
+<script src="stickers.js"></script>
+<script>
+{
+const PAGE='https://audqkfdl1.github.io/deep-sea-mbti/', BLOG='https://deepseaworld.co.kr/?p=';
+const box=document.getElementById('dq'),root=document.getElementById('dq-in');
+
+// x: 축(0 E/I, 1 S/N, 2 T/F, 3 J/P) · a: [답, 글자] · w: 구경하는 생물, s: 훈수
+const Q=[
+{t:'약속이 갑자기 취소되면',a:[['그럼 딴 사람 만나지','E'],['아싸 집이다','I']],w:'blob',s:'난 이미\n누웠어'},
+{t:'멍때릴 때 내 머릿속은',a:[['진짜 아무 생각 없음','S'],['좀비 나오면 어디로 튀지','N']],w:'toad',s:'(생각 중)'},
+{t:'친구가 “나 시험 망했어”',a:[['몇 점인데?','T'],['헐 괜찮아?ㅠㅠ','F']],w:'chim',s:'내가 다\n눈물이…'},
+{t:'여행 가방은 언제 싸?',a:[['일주일 전','J'],['출발 1시간 전','P']],w:'tri',s:'난 벌써\n공항이야'},
+{t:'웃긴 일이 생기면',a:[['혼자 웃고 만다','I'],['단톡방에 바로 올린다','E']],w:'fang',s:'나한테만\n말해 봐'},
+{t:'로또를 샀다',a:[['이미 집 샀고 차 고르는 중','N'],['당첨되면 그때 생각함','S']],w:'iso',s:'안 사면\n5천 원'},
+{t:'영화 슬픈 장면에서',a:[['이미 울고 있음','F'],['옆 사람 우는지 구경함','T']],w:'viper',s:'나 우는 거\n아니야'},
+{t:'길을 잃었다면',a:[['감으로 걷는다','P'],['지도부터 켠다','J']],w:'dum',s:'나만\n따라와!'},
+{t:'노래방에서 나는',a:[['탬버린 담당','E'],['과자 담당','I']],w:'chick',s:'비켜\n내 차례야'},
+{t:'영화 보고 나오면서',a:[['“재밌다. 밥 먹자”','S'],['그 뒷얘기를 혼자 지어냄','N']],w:'naut',s:'옛날 영화가\n좋았어'},
+{t:'싸울 때 더 열받는 말',a:[['“네 말은 앞뒤가 안 맞아”','T'],['“너한테 실망이야”','F']],w:'cook',s:'싸워?\n나도 껴 줘'},
+{t:'마감이 다음 주라면',a:[['오늘 시작한다','J'],['다음 주의 내가 하겠지','P']],w:'crab',s:'오늘 해\n지금 해'}];
+
+// d: 특징 (**강조**)  me/it: 닮은 이유
+const T={
+iso:{"m": "ISTJ", "c": "#4b4f63", "n": "대왕등각류", "r": "장바구니만 두 달째인", "h": "#집에있잖아 #배달비실화냐 #품절되면안심", "b": ["그거\n집에 있잖아", "배달비가\n4천 원?"], "d": ["장바구니에 두 달 넣어 두고 **품절되면 안심함.**", "계획표 만드는 게 취미. **틀어지면 표정 관리 안 됨.**", "후기 200개 읽고 **안 삼.**", "친구가 충동구매하면 **내 돈처럼 아픔.**", "말없이 있다가 한마디 하는데 **그게 제일 셈.**"], "it": "5년 넘게 안 먹고 버팀", "me": "배달비 보고 앱 끄고 버팀", "f": "일본 도바 수족관에 살던 한 마리는 5년 넘게 아무것도 안 먹고 버텼어요. 쥐며느리와 같은 등각류인데 30cm 넘게 자라요.", "p": 677, "l": "심해에 사는 거대한 녀석들", "g": "chick", "x": "dum"},
+naut:{"m": "ISFJ", "c": "#b0561a", "n": "앵무조개", "r": "껍데기 속에서 다 챙기는", "h": "#괜찮아내가할게 #서운한거다적어둠 #추억부자", "b": ["괜찮아\n내가 할게", "(안 괜찮음)"], "d": ["“괜찮아 내가 할게” 하고 **집 가서 서운해함.**", "부탁 거절을 못 해서 **거절 연습을 거울 보고 함.**", "10년 전 영화표를 **아직도 안 버림.**", "단톡방 말은 없는데 **누가 뭐 싫어하는지 다 앎.**", "서운한 거 말 안 함. **대신 날짜까지 기억함.**"], "it": "5억 년째 거의 그대로 살아 있음", "me": "5년 전 서운한 것도 그대로 살아 있음", "f": "앵무조개 무리는 약 5억 년 전부터 바다에 살았어요. 옛 모습을 많이 간직하고 있어서 살아 있는 화석이라고 불려요.", "p": 677, "l": "이상한 심해 생물 더 보기", "g": "fang", "x": "cook"},
+tri:{"m": "INFJ", "c": "#00806f", "n": "세다리물고기", "r": "제일 먼저 와서 서 있는", "h": "#10분전도착 #괜찮아안괜찮아 #기다림장인", "b": ["나\n도착했어", "천천히 와\n(진심 아님)"], "d": ["약속 시간 10분 전 도착이 **지각이라고 생각함.**", "“괜찮아”라고 했는데 **안 괜찮음.** 물어봐 줘야 함.", "고민 상담은 다 들어 주면서 **자기 고민은 절대 말 안 함.**", "친구 생일, 알레르기, 전 애인 이름까지 **다 기억함.**", "화나도 티 안 내는데 **안 내는 게 제일 티 남.**"], "it": "바닥에 서서 먹이만 기다림", "me": "약속 장소에 서서 너만 기다림", "f": "긴 지느러미 세 개로 바닥에 삼각대처럼 서서, 물살에 먹이가 떠내려오기를 기다려요. 진짜로 그냥 서 있어요.", "p": 1278, "l": "심해어가 이렇게 생긴 이유", "g": "dum", "x": "fang"},
+ang:{"m": "INTJ", "c": "#2b6fdb", "n": "혹등아귀", "r": "떡밥 던지고 사라지는", "h": "#별거아니야 #다계획있음 #1시간잠수", "b": ["할 말 있는데\n아니야 됐어", "걸렸다"], "d": ["“할 말 있는데… 아니다” 하고 **1시간 잠수.** 최악임.", "“별거 아닌데”로 시작하면 **무조건 별거임.**", "친구들 성격 **다 파악해 놓고 모르는 척함.**", "부탁 안 함. **상대가 먼저 해 주게 만듦.**", "다 계획대로 됐는데 **본인이 심심해짐.**"], "it": "머리에 단 낚싯대로 먹이를 꾐", "me": "“대박 사건” 네 글자로 너를 꾐", "f": "머리에 달린 낚싯대 끝에 빛나는 세균을 키워서 먹이를 꾀어요. 낚싯대는 암컷한테만 있어요.", "p": 1294, "l": "아귀의 진짜 낚시 기술", "g": "cook", "x": "chick"},
+gob:{"m": "ISTP", "c": "#ff5a1f", "n": "마귀상어", "r": "생각보다 입이 빠른", "h": "#아맞다말하면안되지 #돌직구 #혼자출발", "b": ["아 맞다\n말하면 안 되지", "이미\n말함"], "d": ["생각하고 말하는 게 아니라 **말하고 나서 생각함.**", "“솔직히 말해도 돼?” **대답 듣기 전에 이미 말함.**", "혼자 정하고 혼자 출발해서 **도착하면 전화함.**", "관심 없으면 읽씹. **관심 있어도 읽씹.**", "다 까먹는데 **이상하게 일은 다 돼 있음.**"], "it": "먹이를 보면 턱부터 튀어나감", "me": "할 말 생기면 말부터 튀어나감", "f": "먹이를 보면 턱이 앞으로 튀어나가요. 속도가 1초에 3m쯤으로, 상어 가운데 가장 빠른 것으로 알려졌어요.", "p": 678, "l": "400년 사는 상어도 만나기", "g": "crab", "x": "hat"},
+blob:{"m": "ISFP", "c": "#7a4bc2", "n": "블롭피쉬", "r": "눕는 게 기본자세인", "h": "#출발했어(침대) #무슨일있냐고그만물어 #취소환영", "b": ["나 지금\n출발했어", "(침대)"], "d": ["“출발했어” 보낼 때 **아직 누워 있음.**", "약속 취소 문자에 “아쉽다ㅠㅠ” 치면서 **이불 속에서 춤춤.**", "가만히 있었는데 다들 **무슨 일 있냐고 물어봄.**", "급한 일일수록 **일단 눕고 생각함.**", "막상 나가면 **제일 잘 놀고 제일 먼저 집 생각함.**"], "it": "바닥에 가만히 있음", "me": "침대에 가만히 있음", "f": "2013년에 세계에서 가장 못생긴 동물로 뽑혔어요. 사실 깊은 바다에서는 멀쩡하게 생겼는데, 물 밖으로 끌려 나와 퍼진 사진이 유명해졌어요. 사진은 바닷속에서 찍은 가까운 친척이에요.", "p": 1278, "l": "심해어가 억울하게 생긴 이유", "g": "kiwa", "x": "viper"},
+chim:{"m": "INFP", "c": "#3f7fbf", "n": "은상어", "r": "눈이 먼저 그렁그렁한", "h": "#상상은3시간째 #혼자감동 #답장은마음속으로", "b": ["나 안 울어…", "(운다)"], "d": ["자려고 누웠다가 **7년 전 말실수 떠올리고 이불 참.**", "답장 이미 했음. **마음속으로.**", "광고 보다가 욺. **보험 광고였음.**", "하고 싶은 건 백 개인데 **오늘 한 건 상상뿐임.**", "착해 보이는데 **선 넘으면 조용히 사라짐.**"], "it": "큰 눈으로 어두운 바다를 봄", "me": "큰 눈으로 천장 보며 상상함", "f": "은상어는 상어의 먼 친척이에요. 깊고 어두운 바다에서 볼 수 있게 눈이 아주 크고, 몸에는 비늘이 거의 없어서 매끈해요.", "p": 678, "l": "상어 친척도 만나기", "g": "hat", "x": "crab"},
+toad:{"m": "INTP", "c": "#157a8c", "n": "바다두꺼비", "r": "숨 쉬는 것도 귀찮은", "h": "#왜그런지찾아봄 #씻는건내일 #생각만부자", "b": ["왜?", "(3시간째\n생각 중)"], "d": ["할 일 하려다가 **“근데 이건 왜 이렇지?” 하고 3시간 검색함.**", "생각은 다 끝났는데 **몸이 안 움직임.**", "리액션 최선 다한 게 **“오.”**임.", "관심 있는 얘기 나오면 **갑자기 혼자 20분 말함.**", "연락 안 하는 거 아님. **안 한 줄을 모름.**"], "it": "바닥에 앉아서 꼼짝 안 함", "me": "의자에 앉아서 꼼짝 안 함", "f": "바다두꺼비는 아귀의 친척이에요. 헤엄치기보다 바닥에 앉아 있고, 가까운 친척은 물을 머금고 최대 4분 가까이 숨을 참는 게 관찰됐어요. 힘을 아끼려는 것으로 보여요.", "p": 1294, "l": "친척 아귀의 낚시 기술", "g": "viper", "x": "kiwa"},
+fang:{"m": "ESTP", "c": "#d81e5b", "n": "귀신고기", "r": "일단 저지르고 보는", "h": "#일단고 #입이근질 #수습은내일", "b": ["야 대박\n사건", "일단\n가자"], "d": ["고민할 시간에 **이미 저질러 놓음.**", "“너만 알고 있어”를 **오늘만 네 명한테 함.**", "조용한 자리를 못 견뎌서 **아무 말이나 꺼냄.**", "설명서 안 읽음. **다 부수고 나서 읽음.**", "밀당 못 함. **좋으면 티 나고 싫으면 더 티 남.**"], "it": "이빨이 길어서 입 다물기 힘듦", "me": "입이 근질거려서 입 다물기 힘듦", "f": "아래 송곳니가 너무 길어서 입을 다물 때 이빨이 들어갈 구멍이 뇌 양옆에 따로 있어요. 생긴 건 무서운데 몸길이는 15cm 남짓이에요.", "p": 1278, "l": "심해어가 무섭게 생긴 이유", "g": "naut", "x": "tri"},
+chick:{"m": "ESFP", "c": "#0d8f5b", "n": "바다천사", "r": "일단 춤부터 추는", "h": "#오늘만산다 #내무대 #통장은텅텅", "b": ["내 노래\n나온다!!", "예이~"], "d": ["분위기 어색하면 **내가 춤이라도 춤.**", "“오늘만 살자” 하고 **내일 카드값에 놀람.**", "사진 100장 찍고 **내가 잘 나온 것만 올림.**", "심각한 얘기 5분 넘으면 **딴생각함.**", "집에 가자더니 **2차 장소 찾고 있음.**"], "it": "날개 두 장 파닥이며 춤추듯 헤엄침", "me": "팔 두 짝 파닥이며 춤추듯 놂", "f": "바다천사는 껍데기가 없는 바다 달팽이예요. 날개처럼 생긴 발을 저어서 헤엄쳐요. 얌전해 보여도 먹이를 만나면 머리에서 촉수 여섯 개가 튀어나와요. 차가운 바다의 수면부터 깊은 곳까지 살아요.", "p": 677, "l": "이상한 심해 생물 더 보기", "g": "iso", "x": "ang"},
+dum:{"m": "ENFP", "c": "#e0457b", "n": "덤보문어", "r": "뭔지 몰라도 신난", "h": "#일단좋아 #근데어디가 #혼나도해맑음", "b": ["좋아!!", "근데\n우리 어디 가?"], "d": ["계획은 모르겠고 **일단 따라나섬.**", "메뉴 물어보면 “난 다 좋아” 해 놓고 **나온 거 보고 실망함.**", "설명 들을 때 고개 끄덕임. **하나도 안 들음.**", "혼나도 **5분이면 까먹음.** 그래서 또 혼남.", "관심사가 매주 바뀜. **지난주 취미 이름 기억 안 남.**"], "it": "귀 펄럭이며 둥둥 떠다님", "me": "친구 뒤에서 둥둥 떠다님", "f": "귀처럼 보이는 건 지느러미예요. 이걸 펄럭이며 헤엄치고, 먹이는 씹지 않고 통째로 삼켜요.", "p": 113, "l": "문어에게 일을 시킨 사람들", "g": "tri", "x": "iso"},
+cook:{"m": "ENTP", "c": "#c2261f", "n": "쿠키커터상어", "r": "시비 한 입 걸고 튀는", "h": "#반박시내말이맞음 #그냥궁금해서 #심심하면토론", "b": ["근데\n그건 아니지", "그냥\n궁금해서ㅎ"], "d": ["“근데 반대로 생각하면” **말버릇임. 아무도 안 물어봄.**", "이길 생각 없음. **그냥 재밌어서 싸움.**", "싸움 붙여 놓고 **본인은 빠져서 구경함.**", "아이디어 백 개. **끝낸 거 두 개.**", "논리로 안 되면 **웃겨서 이김.**"], "it": "고래를 한 입 베어 물고 도망감", "me": "친구를 한마디 긁고 도망감", "f": "쿠키커터상어는 자기보다 훨씬 큰 고래나 참치의 살을 쿠키 틀로 찍은 것처럼 동그랗게 떼어 먹고 달아나요. 몸길이는 50cm 정도밖에 안 돼요.", "p": 678, "l": "400년 사는 상어도 만나기", "g": "ang", "x": "naut"},
+crab:{"m": "ESTJ", "c": "#a11d33", "n": "키다리게", "r": "온 동네 일에 다리 걸친", "h": "#내가정리할게 #지각사절 #정산했어?", "b": ["정산\n했어?", "늦으면\n먼저 간다"], "d": ["모임 끝나기도 전에 **정산 금액 올라옴.**", "“내가 정리할게” 하고 **진짜 다 정리함. 사람도 정리함.**", "약속 5분 늦으면 **오는 길 위치 공유하라고 함.**", "잔소리 아니고 **조언이라고 함.** 잔소리임.", "무뚝뚝한데 이사할 때 **제일 먼저 와 있음.**"], "it": "다리를 쫙 펴면 3m가 넘음", "me": "오지랖을 쫙 펴면 옆 동네까지 감", "f": "키다리게는 다리를 쫙 펴면 3m가 넘어요. 다리 길이로는 절지동물 가운데 가장 커요. 일본 근처 깊은 바다에 살아요.", "p": 677, "l": "심해에 사는 거대한 녀석들", "g": "gob", "x": "chim"},
+kiwa:{"m": "ESFJ", "c": "#5a3fd6", "n": "예티크랩", "r": "모임 없으면 못 사는", "h": "#단톡방방장 #인원체크 #다들어디야", "b": ["다들\n토요일 돼?", "읽씹\n하지 마"], "d": ["단톡방 만든 사람 = 나. **공지 고정까지 해 둠.**", "“아무거나” 하는 친구를 **속으로 한 대 때림.**", "약속 잡을 땐 날아다니다가 전날 밤에 **살짝 귀찮아짐.**", "나온 음식 사진, 단체 사진, **계산까지 다 내가 하고 있음.**", "나 빼고 만난 거 알면 “아 그래? 재밌었겠다~” 하고 **3일 생각함.**"], "it": "팔 털에 세균을 키워 먹음", "me": "단톡방 일곱 개를 키움", "f": "예티크랩 중에는 집게발 털에 세균을 키워서 먹는 종이 있어요. 세균이 잘 자라라고 집게발을 춤추듯 흔들기까지 해요.", "p": 677, "l": "이상한 심해 생물 더 보기", "g": "blob", "x": "toad"},
+hat:{"m": "ENFJ", "c": "#6b2fb3", "n": "도끼고기", "r": "남 챙기다 방전되는", "h": "#다들괜찮아? #내가더미안해 #리더아닌리더", "b": ["다들\n괜찮아?", "(본인이\n제일 힘듦)"], "d": ["모임에서 말 없는 사람 **찾아서 말 시킴.**", "남 고민 듣고 **나보다 더 열심히 해결함.**", "칭찬받으면 “아냐아냐” 하는데 **집 가서 다시 읽음.**", "다 챙기고 집 오면 **갑자기 배터리 1%.**", "서운하다고 말 못 하고 **“아냐 진짜 괜찮아”만 세 번.**"], "it": "배에 불 켜서 주변 빛에 맞춤", "me": "얼굴에 불 켜서 분위기 맞춤", "f": "도끼고기는 배에서 빛을 내요. 위에서 내려오는 빛과 밝기를 맞춰서, 아래에서 올려다보는 적에게 그림자가 안 보이게 해요.", "p": 1407, "l": "심해 생물이 빛을 내는 이유", "g": "chim", "x": "gob"},
+viper:{"m": "ENTJ", "c": "#0f3d8c", "n": "바이퍼피시", "r": "웃으면서 일 시키는", "h": "#결론부터말해 #그래서언제돼 #쉬는법모름", "b": ["그래서\n결론이 뭐야?", "언제까지\n돼?"], "d": ["얘기 듣다가 **“그래서 결론이 뭐야?”** 못 참고 나옴.", "놀러 가서도 **동선 짜고 인원 나눔.** 아무도 안 시킴.", "느린 거 보면 **차라리 내가 함.** 그러고 생색냄.", "쉬는 날 **쉬는 계획 세우다가 지침.**", "칭찬이 “나쁘지 않네”임. **그게 최고 칭찬임.**"], "it": "이빨이 커서 입 안에 안 들어감", "me": "야망이 커서 하루에 안 들어감", "f": "바이퍼피시의 송곳니는 너무 길어서 입 안에 다 안 들어가요. 그래서 입을 다물면 이빨이 얼굴 바깥으로 삐져나와요.", "p": 1278, "l": "심해어가 무섭게 생긴 이유", "g": "toad", "x": "blob"},
+};
+const IDS=Object.keys(T);
+
+let ans=[],view='start',id=null,blob=null,turn=0;
+const find=()=>{const n=c=>ans.filter(a=>a===c).length,m=['EI','SN','TF','JP'].map(p=>n(p[0])>=2?p[0]:p[1]).join('');return IDS.find(i=>T[i].m===m)};
+const by=m=>IDS.find(i=>T[i].m===m.toUpperCase());
+const msg=()=>`${T[id].m} 닮은 심해 생물: ${T[id].r} ${T[id].n}ㅋㅋㅋ 너는 뭐 나와? ${PAGE}`;
+const img=(i,css='',cls='st')=>`<img class="${cls}" src="${S[i].d}" alt="" style="${css}">`;
+// 상자 안에 스티커 넣기: 잘린 사진은 오른쪽(아래)에 딱 붙임
+const fit=(i,pad='8%')=>S[i].e?`right:0;${S[i].e==='rb'?'bottom:0':'top:12%'};width:88%;height:${S[i].e==='rb'?'94%':'76%'};object-fit:contain;object-position:right ${S[i].e==='rb'?'bottom':'center'}`:`inset:${pad};width:calc(100% - 2*${pad});height:calc(100% - 2*${pad});object-fit:contain`;
+
+function draw(focus){
+  turn++;blob=null;
+  if(view==='start'){
+    box.style.setProperty('--c','#1734c9');
+    root.innerHTML=`<div class="rays"></div><div class="cover"><h1>나와 닮은<br>심해 생물</h1><span class="sub bh">MBTI별 닮은꼴 16마리</span>
+${img('toad','left:-3%;top:54%;width:46%;transform:rotate(-8deg)')}${img('dum','right:2%;top:56%;width:34%;transform:rotate(9deg)','st wig')}
+${img('gob','right:0;top:31%;width:86%','st')}
+<span class="bub wig" style="left:6%;top:30%">너냐?</span><span class="bub" style="left:37%;top:65%">ㅋㅋ 닮았네</span>
+<span class="tag" style="left:5%;top:39%;rotate:-6deg">#턱부터나감</span><span class="tag" style="left:40%;top:58.5%;rotate:4deg">#표정관리실패</span>
+<div class="bot"><button class="bh" id="dq-go">시작하기</button><button id="dq-pick">내 MBTI 알아요, 바로 볼래요</button><p>질문 12개, 1분이면 끝나요. 사진은 전부 진짜예요. <a href="https://deepseaworld.co.kr/" style="color:inherit">deepseaworld 블로그</a></p></div></div>`;
+  }else if(view==='pick'){
+    box.style.setProperty('--c','#1734c9');
+    root.innerHTML=`<div class="rays"></div><div class="pk"><div class="bar"><button id="dq-home">이전</button></div><h2 tabindex="-1">내 MBTI를 골라 봐</h2><div class="g4">${['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'].map(m=>`<button class="bh" data-see="${by(m)}" style="background:${T[by(m)].c}">${m}</button>`).join('')}</div><button id="dq-go">몰라요, 테스트할래요</button></div>`;
+  }else if(view==='quiz'){
+    const i=ans.length,q=Q[i],e=S[q.w].e;
+    if(Q[i+1])new Image().src=S[Q[i+1].w].d;
+    box.style.setProperty('--c',T[q.w].c);
+    root.innerHTML=`<div class="rays"></div><div class="q"><div class="bar"><button id="dq-back">이전</button><div class="tr" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="${i+1}" aria-label="질문"><i style="width:${(i+1)/Q.length*100}%"></i><img alt="" src="${S.iso.d}" style="left:${(i+1)/Q.length*100}%;transform:scaleX(-1)"></div></div>
+<div class="stage">${img(q.w,e?`right:0;bottom:4%;height:78%;max-width:92%;object-fit:contain;object-position:right bottom`:`left:${i%2?'8%':'20%'};bottom:2%;width:72%;height:82%;object-fit:contain`)}<span class="bub" style="left:${e?'5%':i%2?'60%':'5%'};top:5%">${q.s}</span></div>
+<p class="no bh">Q${i+1}</p><h2 tabindex="-1">${q.t}</h2><div class="a">${q.a.map(([t,v])=>`<button data-v="${v}">${t}</button>`).join('')}</div></div>`;
+  }else{
+    const t=T[id],mine=ans.length===Q.length&&find()===id,plain=t.d.map(s=>s.replaceAll('**','')).join(' ');
+    box.style.setProperty('--c',t.c);
+    root.innerHTML=`<div class="res"><h1 tabindex="-1" style="position:absolute;opacity:0;pointer-events:none">${t.m} ${t.r} ${t.n}</h1><img class="shot" id="dq-shot" alt="${t.m} 닮은 심해 생물 결과: ${t.r} ${t.n}. ${plain} 닮은 이유: 얘는 ${t.it}, 나는 ${t.me}."><p class="hint">▲ 꾹 눌러서 이미지 저장 ▲</p>
+<section class="sec"><div class="two">${mini(t.g,'잘 맞는 애')}${mini(t.x,'안 맞는 애')}</div></section>
+<section class="sec"><h3>근데 이거 진짜임</h3><div class="fact"><p>${t.f}</p><a class="btn" target="_blank" rel="noopener" href="${BLOG+t.p}">${t.l}</a></div></section>
+<section class="sec"><h3>다른 닮은꼴 구경</h3><div class="two">${IDS.filter(i=>i!==id&&i!==t.g&&i!==t.x).map(i=>mini(i)).join('')}<a class="btn" target="_blank" rel="noopener" href="https://www.threads.net/intent/post?text=${encodeURIComponent(msg())}">스레드에<br>자랑하기</a></div></section>
+<section class="sec"><a class="btn" href="https://deepseaworld.co.kr/2026/12/23/mbti-deep-sea-creatures/">16마리 이야기 글로 보기</a></section>
+<details><summary>사진 출처</summary>${IDS.map(i=>`<p>${T[i].n}: <a target="_blank" rel="noopener" href="${S[i].src}">${S[i].by}</a>, ${S[i].lic}, 배경을 지우고 사용</p>`).join('')}<p>재미로 보는 테스트예요.</p></details></div>
+<div class="foot"><button id="dq-share">${mine?'친구한테 보내기':'친구도 시키기'}</button><button id="dq-save">저장</button><button id="dq-again">${mine?'다시':'나도 하기'}</button></div>`;
+    paint(turn);
+  }
+  if(focus){scrollTo(0,0);root.querySelector('[tabindex]')?.focus({preventScroll:true})}
+}
+const mini=(i,h)=>`<button class="mini" data-see="${i}">${h?`<b>${h}</b>`:''}<span style="--c:${T[i].c}">${img(i,fit(i))}</span><em><strong>${T[i].m}</strong><br>${T[i].n}</em></button>`;
+
+/* ---------- 결과 이미지 한 장 그리기 ---------- */
+async function paint(my){
+  const t=T[id],st=S[id],who=id,W=1080,B='"Black Han Sans",sans-serif',N='"Noto Sans KR",sans-serif',G='Gaegu,"Noto Sans KR",sans-serif';
+  const all='나와닮은심해생물은?이유얘나deepseaworld.co.kr EISNTFJP '+t.n+t.r+t.h+t.b.join('')+t.d.join('')+t.it+t.me;
+  await Promise.race([Promise.all([document.fonts.load('90px "Black Han Sans"',all),document.fonts.load('900 40px "Noto Sans KR"',all),document.fonts.load('700 40px "Noto Sans KR"',all),document.fonts.load('700 60px Gaegu',all)]).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
+  const im=new Image();im.src=st.d;try{await im.decode()}catch(e){}
+  if(my!==turn)return;
+  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=10;
+  // 특징 줄바꿈 (낱말 단위, **강조** 유지)
+  const FS=41,LH=58,MAX=850,F=b=>(b?'900 ':'700 ')+FS+'px '+N;
+  const wrap=s=>{let b=0,x=0,line=[],out=[line];s.split(/(\*\*)/).forEach(p=>{if(p==='**'){b^=1;return}
+    p.split(/(?<= )/).forEach(w=>{if(!w)return;g.font=F(b);const n=g.measureText(w.trimEnd()).width;if(x+n>MAX&&x){line=[];out.push(line);x=0}line.push([w,b,x]);x+=g.measureText(w).width})});return out};
+  const D=t.d.map(wrap),lines=D.reduce((n,l)=>n+l.length,0),ART=880,boxY=ART+308,boxH=70+lines*LH+(D.length-1)*24,H=boxY+boxH+330;
+  c.height=H;g.textBaseline='alphabetic';
+  g.fillStyle=t.c;g.fillRect(0,0,W,H);
+  g.save();g.translate(W/2,470);g.fillStyle='rgba(255,255,255,.1)';for(let a=0;a<24;a++){g.rotate(Math.PI/12);g.beginPath();g.moveTo(0,0);g.lineTo(2600,-170);g.lineTo(2600,170);g.fill()}g.restore();
+  const out=(s,x,y,z,f,font,max,lw)=>{do{g.font=z+'px '+font;z-=2}while(g.measureText(s).width>max);g.textAlign='center';g.lineJoin='round';if(lw){g.strokeStyle='#111';g.lineWidth=lw;g.strokeText(s,x,y)}g.fillStyle=f;g.fillText(s,x,y)};
+  g.save();g.translate(W/2,112);g.rotate(-.025);out(t.m+' 닮은 심해 생물',0,0,92,'#fff',B,980,26);g.restore();
+  // 스티커
+  const e=st.e,k=e?Math.min(960/im.width,690/im.height):Math.min(880/im.width,680/im.height),w=im.width*k,h=im.height*k;
+  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowOffsetX=10;g.shadowOffsetY=12;
+  g.drawImage(im,e?W-w:(W-w)/2,e==='rb'?ART+30-h:ART-20-h-Math.max(0,(660-h)/2),w,h);g.restore();
+  // 말풍선
+  const bub=(s,x,y,r)=>{const L=s.split('\n');g.save();g.translate(x,y);g.rotate(r);g.font='700 58px '+G;const bw=Math.max(...L.map(l=>g.measureText(l).width))/2+52,bh=L.length*30+44;
+    g.beginPath();g.ellipse(0,0,bw,bh,0,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=7;g.strokeStyle='#111';g.stroke();g.fillStyle='#111';g.textAlign='center';L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*56+18));g.restore();return bw};
+  const P={kiwa:[210,235,870,765],tri:[880,215,220,650],fang:[205,250,215,700],dum:[205,240,850,250],ang:[800,235,215,790],iso:[230,245,850,250],gob:[235,240,215,760],blob:[240,235,880,680],viper:[225,240,850,785],naut:[880,240,205,790],crab:[880,235,870,770],cook:[870,235,205,770],chim:[255,270,255,750],toad:[205,260,880,260],hat:[850,250,240,755],chick:[215,300,870,730]}[who];
+  bub(t.b[0],P[0],P[1],-.07);bub(t.b[1],P[2],P[3],.06);
+  // 이름표
+  g.fillStyle='#111';g.fillRect(0,ART,W,250);g.fillStyle='#ffe600';g.fillRect(0,ART,W,10);
+  out(t.r,W/2,ART+86,58,'#fff',B,1000);out(t.n,W/2,ART+212,128,'#ffe600',B,1000);
+  // 해시태그 띠 + 특징
+  g.fillStyle='#ff3b30';g.fillRect(50,boxY-72,W-100,86);out(t.h,W/2,boxY-15,42,'#fff','"Noto Sans KR",sans-serif',900);
+  g.fillStyle='#fff';g.fillRect(50,boxY+14,W-100,boxH);g.strokeStyle='#111';g.lineWidth=8;g.strokeRect(50,boxY-72,W-100,boxH+86);
+  let y=boxY+82;g.textAlign='left';
+  D.forEach(L=>{g.fillStyle='#ff3b30';g.beginPath();g.arc(102,y-14,10,0,7);g.fill();L.forEach(l=>{l.forEach(([s,b,x])=>{g.font=F(b);if(b){g.fillStyle='#ffe600';g.fillRect(134+x-3,y-16,g.measureText(s.trimEnd()).width+6,24)}g.fillStyle=b?'#e0241a':'#111';g.fillText(s,134+x,y)});y+=LH});y+=24});
+  // 닮은 이유
+  y=boxY+boxH+88;const row=(a,s,yy)=>{g.fillStyle='#ffe600';g.beginPath();g.roundRect(50,yy-48,84,66,14);g.fill();out(a,92,yy,42,'#111',B,80);let z=48;g.textAlign='left';do{g.font=z+'px '+B;z-=2}while(g.measureText(s).width>860);g.lineWidth=10;g.strokeStyle='#111';g.strokeText(s,160,yy);g.fillStyle='#fff';g.fillText(s,160,yy)};
+  row('얘',t.it,y+4);row('나',t.me,y+88);
+  g.font='700 27px '+N;g.fillStyle='#fff';g.textAlign='center';g.fillText('deepseaworld.co.kr',W/2,H-68);
+  let z=22;do{g.font='500 '+z+'px '+N;z--}while(g.measureText('사진 '+st.by+', '+st.lic).width>980);g.fillText('사진 '+st.by+', '+st.lic,W/2,H-32);
+  const el=document.getElementById('dq-shot');el.width=W;el.height=H;el.classList.add('ok');el.src=c.toDataURL('image/jpeg',.9);
+  c.toBlob(b=>{if(my===turn)blob=b},'image/jpeg',.9);
+}
+let tt;const say=s=>{root.querySelector('.toast')?.remove();const d=document.createElement('p');d.className='toast';d.setAttribute('role','status');d.textContent=s;root.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3500)};
+const pic=()=>blob&&new File([blob],`심해생물-${T[id].n}.jpg`,{type:'image/jpeg'});
+async function share(){
+  const f=pic();
+  try{
+    if(f&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:msg()});return}
+    if(navigator.share){await navigator.share({text:msg()});return}
+  }catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(msg());say('복사했어요. 카톡에 붙여 넣으세요!')}catch(e){say(msg())}
+}
+function save(){
+  scrollTo({top:0,behavior:'smooth'});say(matchMedia('(pointer:coarse)').matches?'이미지를 꾹 누르면 저장돼요.':'이미지를 오른쪽 클릭해서 저장하세요.');
+}
+const hash=h=>{try{history.replaceState(null,'',h?'#'+h:'#')}catch(e){}};
+function result(i){id=i;view='result';hash(T[i].m.toLowerCase());draw(1)}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){ans.push(b.dataset.v);if(ans.length===Q.length)result(find());else draw(1)}
+  else if(b.dataset.see)result(b.dataset.see);
+  else if(b.id==='dq-go'||b.id==='dq-again'){ans=[];view='quiz';hash('');draw(1)}
+  else if(b.id==='dq-pick'){view='pick';draw(1)}
+  else if(b.id==='dq-home'){view='start';draw(1)}
+  else if(b.id==='dq-back'){if(ans.length)ans.pop();else view='start';draw(1)}
+  else if(b.id==='dq-share')share();
+  else if(b.id==='dq-save')save();
+});
+const fromHash=()=>{const h=by(location.hash.slice(1));if(h){id=h;view='result';return 1}};
+addEventListener('hashchange',()=>{if(fromHash())draw(1)});
+fromHash();draw();
+}
+</script></body></html>
