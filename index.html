@@ -5,13 +5,13 @@
 <meta name="description" content="질문 12개에 답하거나 내 MBTI를 고르면 나와 닮은 심해 생물이 나와요. 사진은 전부 진짜예요.">
 <link rel="canonical" href="https://audqkfdl1.github.io/deep-sea-mbti/">
 <link rel="icon" href="images/toad.webp">
-<meta property="og:type" content="website"><meta property="og:title" content="MBTI별 닮은 심해 생물"><meta property="og:description" content="질문 12개에 답하거나 내 MBTI를 고르면 나와 닮은 심해 생물이 나와요. 사진은 전부 진짜예요."><meta property="og:url" content="https://audqkfdl1.github.io/deep-sea-mbti/"><meta property="og:image" content="https://audqkfdl1.github.io/deep-sea-mbti/images/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="MBTI별 닮은 심해 생물"><meta property="og:description" content="질문 12개에 답하거나 내 MBTI를 고르면 나와 닮은 심해 생물이 나와요. 사진은 전부 진짜예요."><meta property="og:url" content="https://audqkfdl1.github.io/deep-sea-mbti/"><meta property="og:image" content="https://audqkfdl1.github.io/deep-sea-mbti/images/cover-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#0b1a5e}
-#dq{--c:#1734c9;--y:#ffe600;--r:#ff3b30;position:relative;min-height:100vh;min-height:100svh;color:#fff;font:500 16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;background:#0b1a5e}
+#dq{--c:#2a4a9e;--y:#ffd97a;--t:#fff;--r:#ff3b30;position:relative;min-height:100vh;min-height:100svh;color:#fff;font:500 16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;background:#0b1a5e}
 #dq .in{max-width:480px;margin:auto;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;background:var(--c)}
 #dq .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 40%,#ffffff17 0 7deg,#0000 7deg 14deg)}
 #dq h1,#dq h2,#dq h3,#dq .bh{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.12;margin:0}
@@ -25,7 +25,7 @@ body{margin:0;background:#0b1a5e}
 #dq .tag{position:absolute;font:900 15px/1 "Noto Sans KR",sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000}
 /* 첫 화면 */
 #dq .cover{position:relative;height:100vh;height:100svh;min-height:600px;max-height:900px}
-#dq .cover h1{position:absolute;top:5.5%;left:0;right:0;text-align:center;font-size:clamp(56px,17.5vw,82px);transform:rotate(-3deg);color:var(--y);-webkit-text-stroke:14px #111;paint-order:stroke fill;z-index:3}
+#dq .cover h1{position:absolute;top:5.5%;left:0;right:0;text-align:center;font-size:clamp(56px,17.5vw,82px);transform:rotate(-3deg);color:var(--t);-webkit-text-stroke:14px #111;paint-order:stroke fill;z-index:3}
 #dq .cover .sub{position:absolute;top:calc(5.5% + clamp(132px,41vw,192px));left:50%;transform:translateX(-50%) rotate(-3deg);background:#111;color:#fff;border-radius:99px;padding:6px 18px;font-size:19px;white-space:nowrap;z-index:3}
 #dq .cover .bot{position:absolute;left:16px;right:16px;bottom:18px;z-index:4;text-align:center}
 #dq .cover .bot button{font-size:29px;min-height:76px;background:var(--y)}
@@ -46,7 +46,7 @@ body{margin:0;background:#0b1a5e}
 #dq .tr i{display:block;height:100%;background:var(--y);border-radius:99px}
 #dq .tr img{position:absolute;top:50%;height:44px;width:auto;translate:-50% -50%}
 #dq .q .stage{position:relative;flex:1;min-height:210px;max-height:420px;margin:10px -16px 0}
-#dq .q .no{color:var(--y);font-size:23px;text-align:center}
+#dq .q .no{color:#ffffffd9;font-size:23px;text-align:center}
 #dq .q h2{font-size:clamp(29px,8.6vw,39px);text-align:center;margin:4px 0 22px;text-wrap:balance}
 #dq .q .a{display:grid;gap:11px;margin-top:auto}
 #dq .q .a button{font-size:20px;min-height:74px}
@@ -126,7 +126,7 @@ const fit=(i,pad='8%')=>S[i].e?`right:0;${S[i].e==='rb'?'bottom:0':'top:12%'};wi
 function draw(focus){
   turn++;blob=null;
   if(view==='start'){
-    box.style.setProperty('--c','#1734c9');
+    box.style.setProperty('--c','#2a4a9e');
     root.innerHTML=`<div class="rays"></div><div class="cover"><h1>나와 닮은<br>심해 생물</h1><span class="sub bh">MBTI별 닮은꼴 16마리</span>
 ${img('toad','left:-3%;top:54%;width:46%;transform:rotate(-8deg)')}${img('dum','right:2%;top:56%;width:34%;transform:rotate(9deg)','st wig')}
 ${img('gob','right:0;top:31%;width:86%','st')}
@@ -134,7 +134,7 @@ ${img('gob','right:0;top:31%;width:86%','st')}
 <span class="tag" style="left:5%;top:39%;rotate:-6deg">#턱부터나감</span><span class="tag" style="left:40%;top:58.5%;rotate:4deg">#표정관리실패</span>
 <div class="bot"><button class="bh" id="dq-go">시작하기</button><button id="dq-pick">내 MBTI 알아요, 바로 볼래요</button><p>질문 12개, 1분이면 끝나요. 사진은 전부 진짜예요. <a href="https://deepseaworld.co.kr/" style="color:inherit">deepseaworld 블로그</a></p></div></div>`;
   }else if(view==='pick'){
-    box.style.setProperty('--c','#1734c9');
+    box.style.setProperty('--c','#2a4a9e');
     root.innerHTML=`<div class="rays"></div><div class="pk"><div class="bar"><button id="dq-home">이전</button></div><h2 tabindex="-1">내 MBTI를 골라 봐</h2><div class="g4">${['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'].map(m=>`<button class="bh" data-see="${by(m)}" style="background:${T[by(m)].c}">${m}</button>`).join('')}</div><button id="dq-go">몰라요, 테스트할래요</button></div>`;
   }else if(view==='quiz'){
     const i=ans.length,q=Q[i],e=S[q.w].e;
@@ -187,15 +187,15 @@ async function paint(my){
   const P={kiwa:[210,235,870,765],tri:[880,215,220,650],fang:[205,250,215,700],dum:[205,240,850,250],ang:[800,235,215,790],iso:[230,245,850,250],gob:[235,240,215,760],blob:[240,235,880,680],viper:[225,240,850,785],naut:[880,240,205,790],crab:[880,235,870,770],cook:[870,235,205,770],chim:[255,270,255,750],toad:[205,260,880,260],hat:[850,250,240,755],chick:[215,300,870,730]}[who];
   bub(t.b[0],P[0],P[1],-.07);bub(t.b[1],P[2],P[3],.06);
   // 이름표
-  g.fillStyle='#111';g.fillRect(0,ART,W,250);g.fillStyle='#ffe600';g.fillRect(0,ART,W,10);
-  out(t.r,W/2,ART+86,58,'#fff',B,1000);out(t.n,W/2,ART+212,128,'#ffe600',B,1000);
+  g.fillStyle='#111';g.fillRect(0,ART,W,250);g.fillStyle='#ffd97a';g.fillRect(0,ART,W,10);
+  out(t.r,W/2,ART+86,58,'#cfd8e3',B,1000);out(t.n,W/2,ART+212,128,'#fff',B,1000);
   // 해시태그 띠 + 특징
   g.fillStyle='#ff3b30';g.fillRect(50,boxY-72,W-100,86);out(t.h,W/2,boxY-15,42,'#fff','"Noto Sans KR",sans-serif',900);
   g.fillStyle='#fff';g.fillRect(50,boxY+14,W-100,boxH);g.strokeStyle='#111';g.lineWidth=8;g.strokeRect(50,boxY-72,W-100,boxH+86);
   let y=boxY+82;g.textAlign='left';
-  D.forEach(L=>{g.fillStyle='#ff3b30';g.beginPath();g.arc(102,y-14,10,0,7);g.fill();L.forEach(l=>{l.forEach(([s,b,x])=>{g.font=F(b);if(b){g.fillStyle='#ffe600';g.fillRect(134+x-3,y-16,g.measureText(s.trimEnd()).width+6,24)}g.fillStyle=b?'#e0241a':'#111';g.fillText(s,134+x,y)});y+=LH});y+=24});
+  D.forEach(L=>{g.fillStyle='#ff3b30';g.beginPath();g.arc(102,y-14,10,0,7);g.fill();L.forEach(l=>{l.forEach(([s,b,x])=>{g.font=F(b);if(b){g.fillStyle='#ffe9ae';g.fillRect(134+x-3,y-16,g.measureText(s.trimEnd()).width+6,24)}g.fillStyle=b?'#b3261e':'#111';g.fillText(s,134+x,y)});y+=LH});y+=24});
   // 닮은 이유
-  y=boxY+boxH+88;const row=(a,s,yy)=>{g.fillStyle='#ffe600';g.beginPath();g.roundRect(50,yy-48,84,66,14);g.fill();out(a,92,yy,42,'#111',B,80);let z=48;g.textAlign='left';do{g.font=z+'px '+B;z-=2}while(g.measureText(s).width>860);g.lineWidth=10;g.strokeStyle='#111';g.strokeText(s,160,yy);g.fillStyle='#fff';g.fillText(s,160,yy)};
+  y=boxY+boxH+88;const row=(a,s,yy)=>{g.fillStyle='#ffd97a';g.beginPath();g.roundRect(50,yy-48,84,66,14);g.fill();out(a,92,yy,42,'#111',B,80);let z=48;g.textAlign='left';do{g.font=z+'px '+B;z-=2}while(g.measureText(s).width>860);g.lineWidth=10;g.strokeStyle='#111';g.strokeText(s,160,yy);g.fillStyle='#fff';g.fillText(s,160,yy)};
   row('얘',t.it,y+4);row('나',t.me,y+88);
   g.font='700 27px '+N;g.fillStyle='#fff';g.textAlign='center';g.fillText('deepseaworld.co.kr',W/2,H-68);
   let z=22;do{g.font='500 '+z+'px '+N;z--}while(g.measureText('사진 '+st.by+', '+st.lic).width>980);g.fillText('사진 '+st.by+', '+st.lic,W/2,H-32);
